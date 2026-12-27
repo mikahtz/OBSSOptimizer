@@ -1,4 +1,5 @@
 /target
+/dist
 /backups
 **/*.rs.bk
 *.bak
