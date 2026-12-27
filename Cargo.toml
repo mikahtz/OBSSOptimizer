@@ -1,0 +1,32 @@
+[package]
+name = "obss-optimizer"
+version = "0.1.0"
+edition = "2021"
+description = "OBSSOptimizer — Analizador, recomendador y optimizador nativo de OBS Studio y ajustes de Windows para stream y multistream (SSuite)"
+
+[[bin]]
+name = "OBSSOptimizer"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.31"
+egui = "0.31"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dirs = "5.0"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

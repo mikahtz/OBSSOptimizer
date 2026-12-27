@@ -1,0 +1,13 @@
+/target
+/backups
+**/*.rs.bk
+*.bak
+*.orig
+*.log
+*.pdb
+.env
+*.secret
+*.pem
+*.pfx
+Thumbs.db
+.DS_Store
